@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibraryEfCore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+877a4e81b74bfe11dddabb38c04ff2773428388a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9a7619eedfcd5cb9086319dcbc73fffed825e4c")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibraryEfCore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibraryEfCore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
