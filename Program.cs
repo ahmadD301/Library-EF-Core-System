@@ -7,13 +7,16 @@ public class Program
         var service = new LibraryService(context);
 
         LoadInitialData(context);
+        bool useStoredProcedure = SelectExecutionMode();
 
         while (true)
         {
             Console.WriteLine("Library Management System");
+            Console.WriteLine($"Mode: {(useStoredProcedure ? "Stored Procedure" : "Normal Function (EF)")}");
             Console.WriteLine("1. View All Books");
             Console.WriteLine("2. Borrow Book");
             Console.WriteLine("3. Return Book");
+            Console.WriteLine("5. Change Mode");
             Console.WriteLine("4. Exit");
             Console.Write("Select an option: ");
             var choice = Console.ReadLine();
@@ -40,22 +43,25 @@ public class Program
                             Console.WriteLine("Invalid Copy ID.");
                             break;
                         }
-                        service.BorrowBook(memberId, copyId);
+                        service.BorrowBook(memberId, copyId, useStoredProcedure);
                         Console.WriteLine("Book borrowed successfully.");
                         break;
                     case "3":
                         ShowActiveLoans(context);
-                        Console.Write("Enter Loan ID: ");
-                        if (!int.TryParse(Console.ReadLine(), out int loanId))
+                        Console.Write("Enter Copy ID to return: ");
+                        if (!int.TryParse(Console.ReadLine(), out int copyIdToReturn))
                         {
-                            Console.WriteLine("Invalid Loan ID.");
+                            Console.WriteLine("Invalid Copy ID.");
                             break;
                         }
-                        service.ReturnBook(loanId);
+                        service.ReturnBook(copyIdToReturn, useStoredProcedure);
                         Console.WriteLine("Book returned successfully.");
                         break;  
                     case "4":
                         return; 
+                    case "5":
+                        useStoredProcedure = SelectExecutionMode();
+                        break;
                 }
             }
             catch (Exception ex)
@@ -64,6 +70,30 @@ public class Program
             }
         }
     
+    }
+
+    static bool SelectExecutionMode()
+    {
+        while (true)
+        {
+            Console.WriteLine("\nChoose execution mode:");
+            Console.WriteLine("1. Normal Function (EF Core)");
+            Console.WriteLine("2. Stored Procedure");
+            Console.Write("Select mode: ");
+
+            var modeChoice = Console.ReadLine();
+            if (modeChoice == "1")
+            {
+                return false;
+            }
+
+            if (modeChoice == "2")
+            {
+                return true;
+            }
+
+            Console.WriteLine("Invalid choice. Please enter 1 or 2.");
+        }
     }
 
     static void ShowMembers(ApplicationDbContext context)
